@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Como se tornar engenheiro de prompt em 2027 — resumo de @alex_prompter</title>
+<style>
+:root{
+  --bg:#f7f3ea; --paper:#fffdf8; --ink:#1b1813; --ink2:#3d372e; --mut:#6f6656;
+  --line:#d9d0be; --accent:#a33a1f; --accent2:#7c2a14; --box:#efe8da;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#20201d;color:var(--ink);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+#stage{position:fixed;inset:0;display:grid;place-items:center;background:#20201d}
+#deck{width:1280px;height:720px;position:relative;transform-origin:center center;
+  box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.tela{position:absolute;inset:0;width:1280px;height:720px;background:var(--bg);
+  padding:40px 56px 30px;display:none;flex-direction:column;overflow:hidden}
+.tela.on{display:flex}
+.topo{display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1px solid var(--line);padding-bottom:7px;
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);flex:0 0 auto}
+.topo b{color:var(--accent);font-weight:600}
+h1{font-size:41px;line-height:1.08;margin:17px 0 9px;font-weight:600;letter-spacing:-.6px;max-width:24ch}
+.lead{font-size:21px;line-height:1.4;color:var(--ink2);margin:0;max-width:70ch}
+.lead em{font-style:italic;color:var(--accent2)}
+.corpo{display:flex;gap:34px;margin-top:14px;flex:1 1 auto;min-height:0;align-items:center}
+.main{flex:1 1 auto;min-width:0}
+.side{align-self:center}
+.side{width:296px;flex:0 0 296px;border-left:1px solid var(--line);padding-left:18px;
+  font-size:13.5px;line-height:1.45;color:var(--mut)}
+.side .ft{display:block;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.side p{margin:0 0 9px}
+.side strong{color:var(--ink2)}
+ul.pts{margin:0;padding:0;list-style:none}
+ul.pts li{position:relative;padding-left:19px;margin-bottom:11px;font-size:18.5px;line-height:1.4;color:var(--ink2)}
+ul.pts li:before{content:"—";position:absolute;left:0;color:var(--accent)}
+ul.pts li b{color:var(--ink)}
+ul.num{counter-reset:n}
+ul.num li{padding-left:22px;counter-increment:n}
+ul.num li:before{content:counter(n);left:0;top:5px;font-family:ui-monospace,Menlo,monospace;
+  font-size:10px;color:#fff;background:var(--accent);width:15px;height:15px;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;line-height:1}
+table.tbl{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.34}
+table.tbl th{text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:10px;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:600;
+  border-bottom:1px solid var(--ink);padding:0 9px 5px 0;vertical-align:bottom}
+table.tbl td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top;color:var(--ink2)}
+table.tbl tr:last-child td{border-bottom:none}
+table.tbl td:first-child{color:var(--ink);font-weight:600}
+.quad{display:flex;gap:0;margin:0}
+.qbox{flex:1;border:1px solid var(--line);background:var(--paper);padding:11px 13px;margin-right:-1px}
+.qbox .tag{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
+.qbox p{margin:0;font-size:14.5px;line-height:1.35;color:var(--ink2)}
+.kpis{display:flex;gap:14px;margin:2px 0 12px}
+.kpi{flex:1;border-top:2px solid var(--accent);padding-top:7px}
+.kpi .v{font-size:33px;line-height:1;letter-spacing:-1px;display:block;font-weight:600}
+.kpi .l{font-size:11px;line-height:1.3;color:var(--mut);display:block;margin-top:4px}
+.bars{margin:6px 0 10px}
+.brow{display:flex;align-items:center;gap:10px;margin-bottom:5px;font-size:12px;color:var(--mut)}
+.brow .lab{width:74px;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.06em}
+.brow .tr2{flex:1;height:13px;background:#e6ddcc;position:relative;border-radius:1px}
+.brow .fl{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:1px}
+.brow .v2{width:44px;text-align:right;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--ink2)}
+.pasta{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;line-height:1.6;
+  background:var(--box);border:1px solid var(--line);padding:9px 12px;color:var(--ink2)}
+.pasta b{color:var(--accent2)}
+.pe{margin-top:auto;border-top:1px solid var(--line);padding-top:6px;display:flex;
+  justify-content:space-between;font-family:ui-monospace,Menlo,monospace;font-size:9.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--mut);flex:0 0 auto}
+.tela.compact h1{font-size:34px;margin:14px 0 7px;max-width:30ch}
+.tela.compact .lead{font-size:18px;max-width:80ch}
+.tela.compact .corpo{margin-top:10px;gap:28px}
+.tela.compact ul.pts li{font-size:16px;margin-bottom:8px}
+.tela.compact table.tbl{font-size:14px}
+.tela.compact table.tbl td{padding:6px 9px 6px 0}
+.tela.compact .side{width:272px;flex:0 0 272px;font-size:12.5px}
+.tela.compact .kpi .v{font-size:27px}
+.capa h1{font-size:56px;line-height:1.03;max-width:19ch;margin:26px 0 14px;letter-spacing:-1.4px}
+.capa .lead{font-size:20px;max-width:62ch}
+.capa .corpo{margin-top:22px;flex-direction:column;gap:10px}
+.capa .corpo .side{width:100%;flex:1 1 auto;border-left:none;border-top:1px solid var(--line);padding:12px 0 0}
+.fig{display:flex;gap:0;margin-bottom:10px}
+.fbox{flex:1;border:1px solid var(--line);background:var(--paper);padding:10px 12px;margin-right:-1px}
+.fbox .tag{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);display:block;margin-bottom:3px}
+.fbox p{margin:0;font-size:13px;line-height:1.34;color:var(--ink2)}
+.fbox p b{color:var(--ink)}
+#nav{position:fixed;right:16px;bottom:14px;display:flex;gap:6px;font-family:ui-monospace,Menlo,monospace}
+#nav button{background:rgba(255,253,248,.14);color:#f7f3ea;border:1px solid rgba(255,253,248,.3);
+  border-radius:3px;width:28px;height:26px;font-size:12px;cursor:pointer}
+#nav button:hover{background:rgba(255,253,248,.28)}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  #stage{position:static;background:#fff;display:block}
+  #deck{transform:none!important;box-shadow:none;width:1280px;height:auto}
+  .tela{position:relative;display:flex!important;page-break-after:always;break-after:page}
+  #nav{display:none}
+}
+</style></head>
+<body>
+<div id="stage"><div id="deck"><section class="tela on capa" id="t1">
+  <div class="topo"><span><b>Apresentação</b> · 16 telas</span><span>x.com/alex_prompter</span></div>
+  <h1>Como se tornar engenheiro de prompt em 2027</h1>
+  <p class="lead">A pessoa que as empresas pagam para escrever as instruções e montar os sistemas de IA — em 11 capítulos curtos, sem escrever uma linha de código. Este é o resumo navegável do carrossel de 12 telas que <em>@alex_prompter</em> publicou em 24 de dezembro de 2026.</p>
+  <div class="corpo"><div class="main"><div class="fig">
+     <div class="fbox"><span class="tag">O que entra no prompt</span><p><b>Objetivo · contexto · exemplos · regras · formato</b><br>
+     → um prompt escrito, que funciona de novo amanhã</p></div>
+     <div class="fbox"><span class="tag">O que você faz com ele</span><p><b>Testar · corrigir · salvar · compartilhar · automatizar</b><br>
+     → e aí o time inteiro usa o mesmo</p></div>
+   </div>
+   <p class="lead" style="font-size:15.5px;color:#6f6656">Figura 0.1 — a habilidade inteira numa página. Use ← → para navegar; cada tela traz uma ideia.</p></div><div class="side"><span class="ft">Sobre este arquivo</span>
+    <p><strong>Fonte única:</strong> o carrossel de 12 telas de @alex_prompter (24/12/2026), material gratuito ligado a aisuperpowers.co.</p>
+    <p><strong>Original em inglês</strong>; o que está aqui é tradução e síntese — com as tabelas reduzidas ao que cabe em tela.</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span><span id="cont"></span></span></div>
+</section><section class="tela" id="t2">
+  <div class="topo"><span>Capítulo 1 · o que é o trabalho</span><span>Fonte: telas 1–2 de 12</span></div>
+  <h1>A diferença é o teste, não a redação do prompt</h1>
+  <p class="lead">Engenheiro de prompt escreve instruções que a IA consegue seguir <em>e prova que funcionam</em>. Se você ainda precisa corrigir a resposta toda vez, o prompt não está pronto.</p>
+  <div class="corpo"><div class="main"><table class="tbl">
+    <tr><th>Como você usa a mesma IA</th><th>O que você faz</th><th>O que você tem no fim</th></tr>
+    <tr><td>Perguntar</td><td>Digita uma linha e edita o que voltou</td><td>Uma resposta</td></tr>
+    <tr><td>Promptar</td><td>Escreve instruções claras, com contexto</td><td>Uma boa resposta hoje</td></tr>
+    <tr><td>Engenheirar</td><td>Testa as instruções em 20 casos reais e conserta o que falha</td><td>Um prompt que o time inteiro usa</td></tr>
+   </table>
+   <ul class="pts" style="margin-top:14px">
+     <li><b>O caso que o livro usa:</b> uma loja de móveis recebe 50 e-mails por dia. Você escreve um prompt, testa nos e-mails reais, corrige as falhas e entrega ao time.</li>
+     <li><b>O que conta como pronto:</b> ninguém precisa reescrever a resposta depois.</li>
+   </ul></div><div class="side"><span class="ft">Tabela 1.1</span>
+    <p>Três jeitos de usar a mesma IA — e só o terceiro deixa algo que sobrevive ao dia seguinte.</p>
+    <p><strong>O que faz disso engenharia</strong> é o teste. Sem ele, é redação.</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section><section class="tela compact" id="t3">
+  <div class="topo"><span>Capítulo 1.1 · onde aprender</span><span>Fonte: tela 2 de 12</span></div>
+  <h1>Aprenda em cima do emprego que você já tem</h1>
+  <p class="lead">Muito mais anúncios pedem a habilidade do que o título. Comece pelo campo que você já domina: quem conhece o trabalho sabe como é uma boa resposta — e essa é a parte difícil de ensinar.</p>
+  <div class="corpo"><div class="main"><div class="kpis">
+     <div class="kpi"><span class="v">140.068</span><span class="l">anúncios dos EUA que mencionam <b>software engineer</b></span></div>
+     <div class="kpi"><span class="v">137.176</span><span class="l">mencionam <b>Python</b></span></div>
+     <div class="kpi"><span class="v">7.359</span><span class="l">mencionam <b>prompt engineering</b> — a menor barra, e a mais nova</span></div>
+   </div>
+   <ul class="pts">
+     <li><b>290 vagas abertas com o título</b>, de 72 empregadores (Levels.fyi, dez/2026).</li>
+     <li><b>Salário:</b> mediana de US$ 44.928 nos anúncios que pedem o título (195 anúncios) e US$ 164.840 nos que citam a habilidade (RezScore, jan/2026). As duas contas são diferentes — sirva de ordem de grandeza, não de promessa.</li>
+     <li><b>A vantagem que você já tem:</b> você sabe quais erros importam no seu trabalho. A IA precisa ser avisada.</li>
+   </ul></div><div class="side"><span class="ft">Leitura do gráfico</span>
+    <p>A última barra ainda é um grupo pequeno — <strong>dá para chegar cedo</strong>.</p>
+    <p><strong>Onde o tempo vai:</strong> no começo, o passo de testar toma mais tempo que escrever. Fica rápido quando os casos já estão salvos.</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section><section class="tela" id="t4">
+  <div class="topo"><span>Capítulo 2 · as cinco partes</span><span>Fonte: tela 3 de 12</span></div>
+  <h1>Cinco partes e o palpite acaba</h1>
+  <p class="lead">Prompt curto deixa a IA adivinhar. Preencha as cinco partes e quase todo o palpite vai embora: diga o que quer, para quem, com que limites e o que conta como pronto.</p>
+  <div class="corpo"><div class="main"><table class="tbl">
+    <tr><th>Parte</th><th>Pergunta que responde</th><th>No exemplo da loja de móveis</th></tr>
+    <tr><td>Objetivo</td><td>O que tem de sair daqui?</td><td>Responder e-mails de clientes</td></tr>
+    <tr><td>Contexto</td><td>Quem lê e o que a IA precisa saber?</td><td>Política de troca, catálogo, tom da loja</td></tr>
+    <tr><td>Exemplos</td><td>Como é uma resposta boa?</td><td>Três respostas que já funcionaram</td></tr>
+    <tr><td>Regras</td><td>O que nunca pode acontecer?</td><td>Não prometer data de reembolso</td></tr>
+    <tr><td>Formato</td><td>Como o texto deve sair?</td><td>Parágrafos, até 120 palavras, assinatura</td></tr>
+   </table>
+   <ul class="pts" style="margin-top:13px">
+     <li><b>Teste do colega:</b> mostre o prompt a alguém que não conhece a tarefa e peça para seguir. Se a pessoa tiver dúvidas, a IA terá as mesmas.</li>
+     <li><b>As tags em &lt; &gt;</b> marcam onde cada parte começa e termina — recomendação da Anthropic quando o prompt mistura instrução, contexto e exemplo.</li>
+   </ul></div><div class="side"><span class="ft">A mais esquecida</span>
+    <p><strong>Contexto.</strong> É a que quase todo mundo esquece, e ganha um capítulo só para ela.</p>
+    <p>Qualquer ordem serve num prompt curto; ordem passa a importar nos longos.</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section><section class="tela compact" id="t5">
+  <div class="topo"><span>Capítulo 3 · contexto</span><span>Fonte: tela 4 de 12</span></div>
+  <h1>Cole o que um novo contratado precisaria no primeiro dia</h1>
+  <p class="lead">A IA não viu seus arquivos, seus clientes nem suas regras. Cole o que você entregaria a alguém contratado hoje — e deixe de fora as páginas que o trabalho não usa.</p>
+  <div class="corpo"><div class="main"><ul class="pts num">
+     <li><b>Ordem:</b> documentos primeiro, instruções no meio, e a pergunta no fim — respostas melhoraram até 30% nos testes da Anthropic quando a pergunta vem depois dos documentos longos.</li>
+     <li><b>Dê o motivo junto da regra:</b> “seja curto porque o cliente lê isso no celular”. O motivo ajuda a IA a decidir nos casos que a regra não previu.</li>
+     <li><b>Motivo inventado desvia a resposta.</b> Só escreva razões verdadeiras.</li>
+     <li><b>Dado privado:</b> tire nomes, cartões e endereços — a menos que a empresa já tenha aprovado a ferramenta.</li>
+   </ul>
+   <p class="lead" style="font-size:14px;margin-top:10px;color:#6f6656">Exercício do autor: escreva uma página sobre seu trabalho (clientes, preços, regras, palavras que você nunca usa) e cole nos próximos cinco prompts.</p></div><div class="side"><span class="ft">Por que funciona</span>
+    <p>Segundo a Anthropic, o modelo consegue <strong>generalizar a partir da explicação</strong> — por isso a razão vale mais que a proibição.</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section><section class="tela" id="t6">
+  <div class="topo"><span>Capítulo 4 · exemplos</span><span>Fonte: tela 5 de 12</span></div>
+  <h1>Três a cinco exemplos bastam — desde que sejam diferentes</h1>
+  <p class="lead">Descrever seu estilo em uma frase é difícil; mostrar é fácil. Escolha exemplos que cubram a variedade do trabalho, não os quatro casos fáceis.</p>
+  <div class="corpo"><div class="main"><table class="tbl">
+    <tr><th>Exemplo</th><th>O que ele ensina à IA</th></tr>
+    <tr><td>E-mail comum</td><td>O tom do dia a dia</td></tr>
+    <tr><td>Cliente irritado</td><td>Como desarmar sem prometer demais</td></tr>
+    <tr><td>Pergunta sem resposta na política</td><td>Como dizer “não está na política”</td></tr>
+    <tr><td>Reembolso negado</td><td>Como recusar mantendo o cliente</td></tr>
+   </table>
+   <ul class="pts" style="margin-top:13px">
+     <li><b>Mostre os dois lados:</b> o e-mail que chegou junto com a resposta — a IA vê o que levou a cada saída.</li>
+     <li><b>Um exemplo ruim ensina um vício.</b> Releia todos antes de colar.</li>
+     <li><b>Sem exemplos à mão?</b> Escreva um: costuma levar menos tempo que descrever.</li>
+   </ul></div><div class="side"><span class="ft">Nome técnico</span>
+    <p><strong>Few-shot prompting</strong> — é assim que a habilidade aparece nos anúncios e nos guias.</p>
+    <p><strong>A IA copia o que vê:</strong> se todos os exemplos abrem com “Obrigado”, todas as respostas vão abrir assim. Varie abertura, tamanho e desfecho.</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section><section class="tela" id="t7">
+  <div class="topo"><span>Capítulo 5 · o que é bom</span><span>Fonte: tela 6 de 12</span></div>
+  <h1>Peça algo que dê para conferir</h1>
+  <p class="lead">“Melhor” e “profissional” significam coisas diferentes para cada pessoa. Peça comprimento, leitor, número de opções, uma lista do que precisa aparecer.</p>
+  <div class="corpo"><div class="main"><table class="tbl">
+    <tr><th>Pedido vago</th><th>O que pedir no lugar</th></tr>
+    <tr><td>“Faça ficar melhor”</td><td>“Reescreva em até 120 palavras, para um cliente que já reclamou duas vezes”</td></tr>
+    <tr><td>“Tom profissional”</td><td>“Sem gíria e sem emoji; trate por senhor(a)”</td></tr>
+    <tr><td>“Me dê ideias”</td><td>“Liste 5 opções, uma linha cada, da mais barata à mais cara”</td></tr>
+    <tr><td>“Não use tópicos”</td><td>“Escreva em parágrafos corridos”</td></tr>
+   </table>
+   <ul class="pts" style="margin-top:13px">
+     <li><b>Diga quando está pronto:</b> toda pergunta respondida · toda promessa está na política · menos de 120 palavras. <b>Essa mesma lista vira seu teste</b> no capítulo 7.</li>
+     <li><b>Teste rápido:</b> duas pessoas leriam a resposta e concordariam se ela cumpriu o pedido?</li>
+   </ul></div><div class="side"><span class="ft">Regras que ficam</span>
+    <p>Transforme cada “não faça” na coisa que você quer. Mas guarde os limites duros: “nunca prometer data de reembolso” continua valendo escrito.</p>
+    <p><strong>Nomeie o leitor:</strong> resposta para cliente novo não é a mesma para seu contador.</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section><section class="tela compact" id="t8">
+  <div class="topo"><span>Capítulo 6 · modelo e esforço</span><span>Fonte: tela 7 de 12</span></div>
+  <h1>Use o menor esforço que passa no seu teste</h1>
+  <p class="lead">Muitas ferramentas deixam você escolher quanto o modelo “pensa”. Mais pensamento demora e custa mais; trabalho fácil não precisa disso.</p>
+  <div class="corpo"><div class="main"><table class="tbl">
+    <tr><th>Nível</th><th>Para quê serve</th><th>Na loja de móveis</th></tr>
+    <tr><td>Baixo</td><td>Classificar, extrair, formatar</td><td>Separar os e-mails por assunto</td></tr>
+    <tr><td>Médio</td><td>Resposta padrão com contexto e exemplos</td><td>O rascunho do dia a dia</td></tr>
+    <tr><td>Alto</td><td>Caso ambíguo, texto longo</td><td>Cliente irritado, política confusa</td></tr>
+    <tr><td>Extra alto</td><td>Análise com várias fontes</td><td>Revisar um contrato ou um plano</td></tr>
+   </table>
+   <ul class="pts" style="margin-top:11px">
+     <li><b>Limpe prompts antigos:</b> modelos novos seguem instruções de perto e truques velhos atrapalham. O guia da OpenAI diz que orientação específica demais “agora pode piorar o resultado onde antes ajudava”. Tire uma regra, teste, tire a próxima.</li>
+     <li><b>Palavras gritadas:</b> a Anthropic avisa que modelos novos reagem demais a CRITICAL e MUST.</li>
+     <li><b>Diga quando ele deve perguntar:</b> na loja pode escolher o texto, mas precisa perguntar antes de oferecer dinheiro.</li>
+   </ul></div><div class="side"><span class="ft">Exercício</span>
+    <p>Rode o mesmo prompt nos mesmos cinco casos em dois níveis. Anote quais respostas melhoraram e quanto você esperou.</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section><section class="tela compact" id="t9">
+  <div class="topo"><span>Capítulo 7 · testar</span><span>Fonte: tela 8 de 12</span></div>
+  <h1>Vinte casos reais — e a nota escrita antes de olhar</h1>
+  <p class="lead">Uma resposta boa não prova nada. Junte 20 casos reais, escreva o que uma resposta correta precisa ter <em>antes</em> de ver o resultado, para não se convencer de que passou.</p>
+  <div class="corpo"><div class="main"><ul class="pts">
+     <li><b>A composição dos 20:</b> 10 do dia a dia · 5 difíceis · 3 pegadinhas · 2 quebrados (arquivo corrompido, e-mail sem sentido).</li>
+     <li><b>Mude uma coisa por versão.</b> Se mudar três, você não sabe qual ajudou.</li>
+     <li><b>Guarde as falhas:</b> todo e-mail que der errado depois vira caso novo.</li>
+     <li><b>Quem corrige:</b> uma regra simples, um segundo modelo — ou você. Código é o corretor mais rápido e confiável, diz a Anthropic.</li>
+   </ul>
+   <div class="bars" style="margin-top:12px">
+     <div class="brow"><span class="lab">versão 1</span><div class="tr2"><div class="fl" style="width:45%"></div></div><span class="v2">9/20</span></div>
+     <div class="brow"><span class="lab">versão 2</span><div class="tr2"><div class="fl" style="width:65%"></div></div><span class="v2">13/20</span></div>
+     <div class="brow"><span class="lab">versão 3</span><div class="tr2"><div class="fl" style="width:80%"></div></div><span class="v2">16/20</span></div>
+     <div class="brow"><span class="lab">versão 4</span><div class="tr2"><div class="fl" style="width:90%"></div></div><span class="v2">18/20</span></div>
+   </div>
+   <p class="lead" style="font-size:12.5px;color:#6f6656;margin-top:0">Números inventados pelo próprio autor, só para mostrar como é a curva de progresso.</p></div><div class="side"><span class="ft">Por que 20</span>
+    <p>É o que dá para terminar numa tarde. O guia da Anthropic usa de 50 a 1.000 casos — 20 é o começo honesto.</p>
+    <p><strong>Conjunto de teste</strong> (eval): os casos mais a forma de marcar cada resposta.</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section><section class="tela" id="t10">
+  <div class="topo"><span>Capítulo 8 · não inventar</span><span>Fonte: tela 9 de 12</span></div>
+  <h1>Ensine que “não sei” é uma resposta boa</h1>
+  <p class="lead">A IA fala com convicção e ainda assim erra. Diga que “não está na política” é resposta aceitável e peça o trecho exato de onde saiu cada fato.</p>
+  <div class="corpo"><div class="main"><div class="quad" style="margin-bottom:13px">
+     <div class="qbox"><span class="tag">1 · ler</span><p>Leia a política</p></div>
+     <div class="qbox"><span class="tag">2 · citar</span><p>Copie a linha exata</p></div>
+     <div class="qbox"><span class="tag">3 · responder</span><p>Responda a partir dela</p></div>
+     <div class="qbox"><span class="tag">4 · conferir</span><p>Uma pessoa checa em segundos</p></div>
+   </div>
+   <ul class="pts">
+     <li><b>Peça a citação antes da resposta:</b> ajuda o modelo a achar as partes que importam em documentos longos.</li>
+     <li><b>Teste o caso vazio:</b> pergunte algo que não está nos documentos e veja o que ele faz.</li>
+     <li><b>Confira o que pode machucar:</b> preço, data, nome, lei, fato médico. Uma promessa de reembolso errada custa mais que o tempo economizado.</li>
+   </ul></div><div class="side"><span class="ft">Alucinação</span>
+    <p>É quando a IA afirma algo falso como se fosse fato.</p>
+    <p><strong>A citação é para o time;</strong> o cliente só vê a resposta.</p>
+    <p><strong>Resposta com link:</strong> peça o link ao lado de cada afirmação e abra — link real ainda pode dizer outra coisa.</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section><section class="tela" id="t11">
+  <div class="topo"><span>Capítulo 9 · dividir em etapas</span><span>Fonte: tela 10 de 12</span></div>
+  <h1>Um trabalho por etapa</h1>
+  <p class="lead">Quando um prompt faz cinco coisas, não dá para ver qual delas errou. Dê um trabalho a cada etapa e olhe o que sai de cada uma — aí você conserta só a etapa fraca.</p>
+  <div class="corpo"><div class="main"><div class="quad" style="margin-bottom:13px">
+     <div class="qbox"><span class="tag">Triagem</span><p>O que é isto?</p></div>
+     <div class="qbox"><span class="tag">Rascunho</span><p>Escreva a resposta</p></div>
+     <div class="qbox"><span class="tag">Revisão</span><p>Aponte os erros</p></div>
+     <div class="qbox"><span class="tag">Correção</span><p>Conserte só eles</p></div>
+   </div>
+   <ul class="pts">
+     <li><b>Revise em um chat novo:</b> cole política, e-mail, rascunho e a lista de erros a procurar.</li>
+     <li><b>Reaproveite:</b> troque a lista de erros e o mesmo prompt de revisão serve para outro tipo de texto.</li>
+     <li><b>Peça a prova:</b> a citação faz o revisor apontar algo real — e é rápido de conferir.</li>
+     <li><b>Trabalho curto? Um prompt só.</b> Divide quando você quer ver o meio do caminho.</li>
+   </ul></div><div class="side"><span class="ft">Corrente de prompts</span>
+    <p>Cada prompt usa a resposta do anterior. <strong>Rascunho → revisão → correção</strong> é a corrente mais comum, segundo a Anthropic.</p>
+    <p>Outro modelo como revisor também serve: ele nota coisas diferentes.</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section><section class="tela compact" id="t12">
+  <div class="topo"><span>Capítulo 10 · virar agente</span><span>Fonte: tela 11 de 12</span></div>
+  <h1>O prompt testado vira a descrição do cargo do agente</h1>
+  <p class="lead">Agente é a IA que usa ferramentas e faz vários passos sem você. Seu prompt testado passa a ser o trabalho dele — e tudo que você construiu continua valendo, porque um agente repete uma instrução ruim muitas vezes.</p>
+  <div class="corpo"><div class="main"><div style="display:flex;gap:22px">
+     <div style="flex:0 0 300px">
+       <div class="pasta"><b>support-agent/</b><br>├─ prompt.md<br>├─ policy.md<br>├─ examples.md<br>├─ tests.json<br>└─ progress.md</div>
+       <p class="lead" style="font-size:11.5px;margin-top:6px;color:#6f6656">Figura 10.1 — tudo que o agente precisa, numa pasta.</p>
+     </div>
+     <div style="flex:1">
+       <ul class="pts">
+         <li><b>Faça ele anotar:</b> trabalho longo passa do que a IA segura de uma vez; um arquivo de progresso deixa um chat novo continuar do lugar certo.</li>
+         <li><b>Limite as ferramentas também:</b> se não pode dar reembolso, não conecte a conta de pagamentos.</li>
+         <li><b>A regra por trás:</b> dá para desfazer? Passos reversíveis não precisam de aprovação; os destrutivos precisam (OpenAI).</li>
+         <li><b>Primeira semana: só rascunhos.</b> Libere mais quando 20 seguidos passarem sem edição.</li>
+       </ul>
+     </div>
+   </div></div><div class="side"><span class="ft">Onde montar</span>
+    <p><strong>Claude Code e Codex</strong> leem uma pasta assim e trabalham a partir dela.</p>
+    <p><strong>Versões:</strong> guarde com Git — fica o histórico e dá para voltar.</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section><section class="tela compact" id="t13">
+  <div class="topo"><span>Capítulo 11 · os primeiros 30 dias</span><span>Fonte: tela 12 de 12</span></div>
+  <h1>30 dias, três horas por semana</h1>
+  <p class="lead">Escolha um trabalho que você faz toda semana e construa um prompt para ele. Um prompt usado por outra pessoa ensina mais que uma pasta de 500 salvos.</p>
+  <div class="corpo"><div class="main"><table class="tbl">
+    <tr><th>Semana</th><th>O que fazer</th><th>O que fica pronto</th></tr>
+    <tr><td>1</td><td>Escreva as cinco partes (cap. 2–5)</td><td>Um prompt para usar de novo</td></tr>
+    <tr><td>2</td><td>Teste em 20 casos (cap. 7–8)</td><td>Uma nota e a lista de falhas</td></tr>
+    <tr><td>3</td><td>Divida em etapas e acrescente revisão (cap. 9)</td><td>Um processo com conferência</td></tr>
+    <tr><td>4</td><td>Entregue a um colega — ou vire agente (cap. 10)</td><td>Alguém usando o seu trabalho</td></tr>
+   </table>
+   <ul class="pts" style="margin-top:12px">
+     <li><b>Bons primeiros trabalhos:</b> acontecem toda semana, levam 20 minutos ou mais e têm resposta certa clara.</li>
+     <li><b>Orçamento de tempo:</b> ~3 h por semana, a maior parte coletando casos e lendo respostas.</li>
+     <li><b>Travou na semana 2?</b> Leia as falhas em voz alta — a instrução que falta costuma ser óbvia.</li>
+   </ul></div><div class="side"><span class="ft">De onde vem o trabalho</span>
+    <p>Do seu emprego, de um projeto voluntário ou da loja de um amigo. <strong>Peça autorização</strong> antes de usar e-mails reais de alguém.</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section><section class="tela" id="t14">
+  <div class="topo"><span>Fecho · portfólio</span><span>Fonte: tela 12 de 12</span></div>
+  <h1>Um prompt usado por outra pessoa vale mais que 500 salvos</h1>
+  <p class="lead">O que prova a habilidade não é a pasta de prompts: é o antes e depois de um trabalho real, numa página.</p>
+  <div class="corpo"><div class="main"><ul class="pts num">
+     <li><b>Estudo de caso de uma página:</b> o trabalho · o primeiro prompt · a primeira nota · o que mudou · a nota final · o tempo economizado.</li>
+     <li><b>Três desses formam um portfólio</b> — e numa entrevista o antes e depois mostra como você pensa (tire o que é privado).</li>
+     <li><b>Re-teste quando sair modelo novo:</b> rode os mesmos 20 casos nele. Você sabe se troca, sem esperar o review de ninguém.</li>
+   </ul></div><div class="side"><span class="ft">O sinal de que funcionou</span>
+    <p>Quando outra pessoa usa o seu prompt <strong>sem te chamar</strong> para consertar.</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section><section class="tela" id="t15">
+  <div class="topo"><span>Ação</span><span>o que fazer agora</span></div>
+  <h1>Comece por um trabalho semanal — esta semana</h1>
+  <p class="lead">Uma hora marcada nesta semana; o prompt da semana 1 pronto antes de ler qualquer outra coisa. O resto do plano só existe se esse primeiro passo acontecer.</p>
+  <div class="corpo"><div class="main"><table class="tbl">
+    <tr><th>Prazo</th><th>O que fazer</th><th>Dono</th></tr>
+    <tr><td>Hoje, 10 min</td><td>Escolher um trabalho que se repete toda semana e quem lê a resposta</td><td>Você</td></tr>
+    <tr><td>Esta semana, 1 h</td><td>Escrever as cinco partes: objetivo, contexto, 3 exemplos, regras, formato</td><td>Você</td></tr>
+    <tr><td>Até 7 dias</td><td>Salvar 20 casos reais e marcar a nota do prompt que você já usa</td><td>Você</td></tr>
+    <tr><td>Até 30 dias</td><td>Um colega usando o prompt, ou o agente rodando em modo rascunho</td><td>Você + colega</td></tr>
+   </table>
+   <ul class="pts" style="margin-top:13px">
+     <li><b>O primeiro erro a evitar:</b> colecionar prompts em vez de terminar um.</li>
+   </ul></div><div class="side"><span class="ft">Regra do autor</span>
+    <p>“Um prompt que outras pessoas usam vai te ensinar mais que uma pasta com 500 prompts salvos.”</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section><section class="tela compact" id="t16">
+  <div class="topo"><span>Ressalvas</span><span>o que conferir antes de citar</span></div>
+  <h1>O que este resumo é — e o que ele não é</h1>
+  <p class="lead">Resumo fiel do carrossel, mas resumido: as tabelas originais têm mais linhas do que cabe em 16 telas, e nem todo número foi conferido na fonte primária.</p>
+  <div class="corpo"><div class="main"><ul class="pts">
+     <li><b>Fonte única:</b> as 12 telas de @alex_prompter, publicadas em 24/12/2026 — material gratuito de divulgação, ligado a aisuperpowers.co. O texto original está em inglês; aqui é tradução e síntese.</li>
+     <li><b>Números de mercado</b> (vagas, salários) são dos EUA e vêm das fontes que o autor cita: RezScore (jan/2026) e Levels.fyi (dez/2026). Servem como ordem de grandeza, não como retrato do Brasil.</li>
+     <li><b>As referências a Anthropic, OpenAI e “GPT-6”</b> são as que o autor faz; não foram conferidas nesta página.</li>
+     <li><b>O gráfico 9 → 13 → 16 → 18</b> de 20 é fictício, declarado pelo próprio autor para mostrar a curva de progresso.</li>
+     <li><b>O que ficou de fora:</b> as tabelas completas de exemplos, os blocos de prompt modelo e os exercícios de cada capítulo — o carrossel original é a fonte.</li>
+   </ul></div><div class="side"><span class="ft">Ficha</span>
+    <p>16 telas · 1280×720 · arquivo único, sem dependência externa.</p>
+    <p>Original: x.com/alex_prompter/status/2136130114580881812</p></div></div>
+  <div class="pe"><span>Resumo em português do original em inglês · @alex_prompter · 24/12/2026</span><span></span></div>
+</section></div></div>
+<div id="nav"><button onclick="deckGo(window.__i-1)" aria-label="anterior">‹</button><button onclick="deckGo(window.__i+1)" aria-label="próximo">›</button></div>
+<script>
+(function(){
+  var telas=[].slice.call(document.querySelectorAll('.tela'));
+  var i=0;
+  function fit(){
+    var s=Math.min(window.innerWidth/1280,window.innerHeight/720)*0.985;
+    document.getElementById('deck').style.transform='scale('+s+')';
+  }
+  function show(n){
+    if(n<0||n>=telas.length)return;
+    telas[i].classList.remove('on'); i=n; telas[i].classList.add('on');
+    window.__i=i;
+    var c=document.getElementById('cont');
+    if(c) c.textContent=('0'+(i+1)).slice(-2)+' / '+telas.length;
+    try{ history.replaceState(null,'','#t'+(i+1)); }catch(e){}
+  }
+  window.deckGo=show;
+  window.addEventListener('resize',fit);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){show(i+1);e.preventDefault();}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(i+1-2);e.preventDefault();}
+    else if(e.key==='Home'){show(0);e.preventDefault();}
+    else if(e.key==='End'){show(telas.length-1);e.preventDefault();}
+  });
+  var m=(location.hash||'').match(/^#t(\d+)$/);
+  if(m){var k=parseInt(m[1],10)-1; if(k>=0&&k<telas.length){telas[0].classList.remove('on');i=k;telas[i].classList.add('on');}}
+  fit();
+  window.__i=i;
+  var c=document.getElementById('cont'); if(c)c.textContent=('0'+(i+1)).slice(-2)+' / '+telas.length;
+})();
+</script>
+</body></html>
